@@ -933,8 +933,35 @@
   function getAiKey() { return (localStorage.getItem(AI_KEY_STORE) || "").trim(); }
   function getAiModel() { return (localStorage.getItem(AI_MODEL_STORE) || DEFAULT_AI_MODEL).trim(); }
 
-  function compressImageFile(file, maxSide = 1280, quality = 0.84) {
+  function compressImageFile(file, maxSide = 960, quality = 0.78) {
     return new Promise((resolve, reject) => {
+      // На iPhone 16 Pro createImageBitmap надёжнее обрабатывает 24–48 МП HEIC/JPEG снимки с камеры без утечки памяти Safari
+      if (window.createImageBitmap) {
+        createImageBitmap(file)
+          .then((bmp) => {
+            const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+            const w = Math.max(1, Math.round(bmp.width * scale));
+            const h = Math.max(1, Math.round(bmp.height * scale));
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#0F0E13";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(bmp, 0, 0, w, h);
+            if (bmp.close) bmp.close();
+            resolve(c.toDataURL("image/jpeg", quality));
+          })
+          .catch(() => fallbackFileReader(file, maxSide, quality, resolve, reject));
+      } else {
+        fallbackFileReader(file, maxSide, quality, resolve, reject);
+      }
+    });
+  }
+
+  function fallbackFileReader(file, maxSide, quality, resolve, reject) {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Не удалось прочитать фото с телефона"));
+    reader.onload = () => {
       const img = new Image();
       img.onload = () => {
         const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
@@ -943,16 +970,29 @@
         const c = document.createElement("canvas");
         c.width = w; c.height = h;
         c.getContext("2d").drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(img.src);
         resolve(c.toDataURL("image/jpeg", quality));
       };
-      img.onerror = reject;
-      img.src = URL.createObjectURL(file);
+      img.onerror = () => reject(new Error("Формат снимка не поддерживается браузером (выберите JPEG/PNG или снимите скриншот)"));
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function postJsonSafariSafe(url, headers, bodyObj, timeoutMs = 45000) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", url, true);
+      xhr.timeout = timeoutMs;
+      for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v);
+      xhr.onload = () => resolve({ status: xhr.status, ok: xhr.status >= 200 && xhr.status < 300, text: xhr.responseText || "" });
+      xhr.ontimeout = () => reject(new Error("Превышено время ожидания ответа ИИ"));
+      xhr.onerror = () => reject(new Error("NETWORK_BLOCKED"));
+      xhr.send(JSON.stringify(bodyObj));
     });
   }
 
   async function callGeminiVision(imageDataUrl) {
-    const clientKey = getAiKey();
+    const clientKey = getAiKey().replace(/[^\x20-\x7E]/g, "").trim();
     const preferredModel = getAiModel();
     if (!clientKey) throw new Error("NEED_PIN");
 
@@ -961,46 +1001,49 @@
       "Верни СТРОГО валидный JSON-объект вида: {\"books\":[{\"title\":\"Точное название книги\",\"author\":\"Имя и фамилия автора\",\"pages\":320}]}. " +
       "Если автор на обложке не виден, вспомни реального автора этой книги. Пиши названия на русском, если книга русскоязычная. Если число страниц неизвестно, ставь null.";
 
-    const models = [...new Set([preferredModel, "google/gemini-3.8-flash", "google/gemini-3.5-flash", "google/gemini-2.5-flash-lite"])];
+    const models = [...new Set(["google/gemini-3.5-flash", preferredModel, "google/gemini-3.8-flash", "google/gemini-2.5-flash-lite"])];
     let lastErr = "Не удалось связаться с OpenRouter";
 
     for (const model of models) {
       try {
-        const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-          method: "POST",
-          headers: {
+        const payload = {
+          model,
+          messages: [
+            {
+              role: "user",
+              content: [
+                { type: "text", text: prompt },
+                { type: "image_url", image_url: { url: imageDataUrl } },
+              ],
+            },
+          ],
+          response_format: { type: "json_object" },
+        };
+        const r = await postJsonSafariSafe(
+          "https://openrouter.ai/api/v1/chat/completions",
+          {
             Authorization: `Bearer ${clientKey}`,
             "Content-Type": "application/json",
-            "HTTP-Referer": location.origin,
-            "X-Title": "Kartoteka Bookshelf",
           },
-          body: JSON.stringify({
-            model,
-            messages: [
-              {
-                role: "user",
-                content: [
-                  { type: "text", text: prompt },
-                  { type: "image_url", image_url: { url: imageDataUrl } },
-                ],
-              },
-            ],
-            response_format: { type: "json_object" },
-          }),
-        });
+          payload
+        );
         if (!r.ok) {
           if (r.status === 401 || r.status === 403) throw new Error("BAD_KEY");
-          lastErr = `Ошибка ${r.status}`;
+          lastErr = `Ошибка сервера ИИ (${r.status})`;
           continue;
         }
-        const j = await r.json();
+        const j = JSON.parse(r.text);
         const raw = (j.choices?.[0]?.message?.content || "{}").replace(/^```json\s*|```\s*$/g, "").trim();
         const parsed = JSON.parse(raw);
         const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.books) ? parsed.books : [parsed];
         return list.filter((b) => b && b.title);
       } catch (e) {
         if (e.message === "BAD_KEY") throw e;
-        lastErr = e.message;
+        if (e.message === "NETWORK_BLOCKED") {
+          lastErr = "Соединение с openrouter.ai прервано сетью оператора — попробуйте включить VPN на iPhone или повторите попытку";
+        } else {
+          lastErr = e.message;
+        }
       }
     }
     throw new Error(lastErr);
