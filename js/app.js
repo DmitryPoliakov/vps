@@ -53,7 +53,34 @@
     } catch (e) { /* испорченные данные — начинаем с исходных */ }
     return { books: structuredClone(window.SEED_BOOKS), goals: { ...window.SEED_GOALS }, readingMinutes: 0 };
   }
-  function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  // Двойное хранение: мгновенно в памяти iPhone (localStorage) + через 1.5 с на сервер (а сервер копирует в GitHub)
+  let syncT;
+  function save() {
+    state.updatedAt = Date.now();
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    clearTimeout(syncT);
+    syncT = setTimeout(pushToServer, 1500);
+  }
+  async function pushToServer() {
+    try {
+      await fetch("/api/state", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state) });
+    } catch (e) { /* офлайн — отправим при следующем изменении */ }
+  }
+  async function syncFromServer() {
+    try {
+      const r = await fetch("/api/state", { cache: "no-store" });
+      if (!r.ok) return;
+      const remote = await r.json();
+      const localTs = state.updatedAt || 0;
+      if (remote && Array.isArray(remote.books) && (remote.updatedAt || 0) > localTs) {
+        state = { goals: {}, readingMinutes: 0, ...remote };
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        render();
+      } else if (!remote.books || localTs > (remote.updatedAt || 0)) {
+        pushToServer();
+      }
+    } catch (e) { /* нет сети — работаем на локальной копии */ }
+  }
   const byId = (id) => state.books.find((b) => b.id === id);
   const years = () => [...new Set(state.books.map((b) => b.year).concat(Object.keys(state.goals).map(Number)))].sort((a, b) => b - a);
 
@@ -1104,7 +1131,20 @@
     }
 
     $("#sc-add", m).onclick = () => {
-      const chosen = recognized.filter((x) => x.checked && x.title.trim());
+      const rows = $$(".scan-item", m);
+      const chosen = rows.map((row, idx) => {
+        const chk = $('[data-k="checked"]', row);
+        const tEl = $('[data-k="title"]', row);
+        const aEl = $('[data-k="author"]', row);
+        const base = recognized[idx] || {};
+        return {
+          checked: chk ? chk.checked : true,
+          title: (tEl ? tEl.value : base.title || "").trim(),
+          author: (aEl ? aEl.value : base.author || "").trim(),
+          pages: base.pages || null,
+          cover: base.cover || "",
+        };
+      }).filter((x) => x.checked && x.title);
       if (!chosen.length) return toast("Отметьте хотя бы одну книгу");
       const year = Number($("#sc-year", m).value) || defYear;
       const status = $("#sc-status", m).value;
@@ -1114,8 +1154,8 @@
           id: uid(),
           year,
           order: ++order,
-          title: item.title.trim(),
-          author: item.author.trim() || "Автор неизвестен",
+          title: item.title,
+          author: item.author || "Автор неизвестен",
           status,
           progress: status === "read" ? 100 : 0,
           rating: 0,
@@ -1208,6 +1248,7 @@
         if (await confirmBox("Сбросить к исходному списку?", "Все 15 книг 2025 года с русскими обложками вернутся к стартовому виду.", "Сбросить")) {
           localStorage.removeItem(STORE_KEY);
           state = load();
+          save();
           render();
           toast("Исходная картотека восстановлена");
         }
@@ -1299,4 +1340,6 @@
   $(".main").addEventListener("scroll", (e) => e.target.classList.toggle("scrolled", e.target.scrollTop > 4), { passive: true });
 
   render();
+  syncFromServer();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFromServer(); });
 })();

@@ -1,4 +1,4 @@
-const CACHE = "kartoteka-vps-v6";
+const CACHE = "kartoteka-vps-v8";
 const ASSETS = [
   "./",
   "./index.html",
