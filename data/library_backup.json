@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796456246349,
+  "updatedAt": 1796468313971,
   "books": [
     {
       "id": "b2026-1",
@@ -878,11 +878,28 @@
       ],
       "title": "Роман с самим собой (1/2)",
       "author": "Татьяна Мужицкая"
+    },
+    {
+      "id": "bmxaaulbo7elq",
+      "year": 2026,
+      "order": 30,
+      "title": "Служба доставки книг",
+      "author": "Карстен Себастиан Хенн",
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/67932126.jpg",
+      "coverTried": true,
+      "pages": 240,
+      "notes": "",
+      "quotes": [],
+      "tags": []
     }
   ],
   "goals": {
     "2025": 15,
-    "2026": 29
+    "2026": 30
   },
   "readingMinutes": 0
 }
