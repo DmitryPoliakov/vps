@@ -78,7 +78,18 @@
     const urls = [];
     const qFull = `${title} ${author}`.trim();
 
-    // 1. Облачный поиск русских обложек ЛитРес (работает прямо на GitHub Pages / iPhone без своего сервера)
+    // 0. Собственный сервер в Нидерландах (/api/covers) — работает из РФ мгновенно и без VPN
+    if (qFull) {
+      try {
+        const sr = await fetch(`/api/covers?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}`);
+        if (sr.ok) {
+          const j = await sr.json();
+          if (Array.isArray(j.urls) && j.urls.length) return j.urls;
+        }
+      } catch (e) { /* fallback */ }
+    }
+
+    // 1. Облачный поиск русских обложек ЛитРес (резерв)
     if (qFull) {
       const target = `https://api.litres.ru/foundation/api/search?q=${encodeURIComponent(qFull)}&types=text_book&types=audiobook&limit=8`;
       for (const proxy of [
@@ -892,50 +903,14 @@
     toast("Открытка с цитатой сохранена в PNG");
   }
 
-  /* ---------------- AI photo scanner & encrypted cloud vault (OpenRouter + Gemini Vision) ---------------- */
-  const AI_KEY_STORE = "kartoteka.openrouterKey";
+  /* ---------------- AI photo scanner via Netherlands VPS (/api/recognize) ---------------- */
   const AI_MODEL_STORE = "kartoteka.openrouterModel";
-  const DEFAULT_AI_MODEL = "google/gemini-3.8-flash";
+  const DEFAULT_AI_MODEL = "google/gemini-3.5-flash";
 
-  // Зашифрованный сейф (AES-256-GCM + PBKDF2-SHA256, 250 000 итераций).
-  // Боты на GitHub не могут прочитать ключ без пин-кода, а на iPhone он расшифровывается 1 раз и запоминается навсегда.
-  const ENCRYPTED_KEY_VAULT = {
-    iter: 250000,
-    salt: "/ztqxMPEe7+egXN9nyo5eA==",
-    iv: "8CEAxum9JGDIhKOZ",
-    ct: "k/d4F7K78R3tS1+Bwjj4BIlz+H6l3Qckhvj6ftX8Ytno0qldj21YvyajzuvH0pvnHyuhkzQobo3GCirvRvpgClwTn5aJJwHSRA97RSpgBVgytbIIWhQhCgE=",
-  };
-
-  function b64ToBytes(b64) {
-    const bin = atob(b64);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-
-  async function unlockVaultWithPin(pin) {
-    const enc = new TextEncoder();
-    const baseKey = await crypto.subtle.importKey("raw", enc.encode(String(pin).trim()), "PBKDF2", false, ["deriveKey"]);
-    const aesKey = await crypto.subtle.deriveKey(
-      { name: "PBKDF2", salt: b64ToBytes(ENCRYPTED_KEY_VAULT.salt), iterations: ENCRYPTED_KEY_VAULT.iter, hash: "SHA-256" },
-      baseKey,
-      { name: "AES-GCM", length: 256 },
-      false,
-      ["decrypt"]
-    );
-    const dec = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(ENCRYPTED_KEY_VAULT.iv) }, aesKey, b64ToBytes(ENCRYPTED_KEY_VAULT.ct));
-    const key = new TextDecoder().decode(dec).trim();
-    if (!key) throw new Error("BAD_PIN");
-    localStorage.setItem(AI_KEY_STORE, key);
-    return key;
-  }
-
-  function getAiKey() { return (localStorage.getItem(AI_KEY_STORE) || "").trim(); }
   function getAiModel() { return (localStorage.getItem(AI_MODEL_STORE) || DEFAULT_AI_MODEL).trim(); }
 
   function compressImageFile(file, maxSide = 960, quality = 0.78) {
     return new Promise((resolve, reject) => {
-      // На iPhone 16 Pro createImageBitmap надёжнее обрабатывает 24–48 МП HEIC/JPEG снимки с камеры без утечки памяти Safari
       if (window.createImageBitmap) {
         createImageBitmap(file)
           .then((bmp) => {
@@ -978,103 +953,32 @@
     reader.readAsDataURL(file);
   }
 
-  function postJsonSafariSafe(url, headers, bodyObj, timeoutMs = 45000) {
-    return new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", url, true);
-      xhr.timeout = timeoutMs;
-      for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v);
-      xhr.onload = () => resolve({ status: xhr.status, ok: xhr.status >= 200 && xhr.status < 300, text: xhr.responseText || "" });
-      xhr.ontimeout = () => reject(new Error("Превышено время ожидания ответа ИИ"));
-      xhr.onerror = () => reject(new Error("NETWORK_BLOCKED"));
-      xhr.send(JSON.stringify(bodyObj));
-    });
-  }
-
   async function callGeminiVision(imageDataUrl) {
-    const clientKey = getAiKey().replace(/[^\x20-\x7E]/g, "").trim();
-    const preferredModel = getAiModel();
-    if (!clientKey) throw new Error("NEED_PIN");
-
-    const prompt =
-      "Ты эксперт-библиограф. Распознай все книги на этом фото (обложка, стопка книг, корешки на полке или сфотографированный список книг). " +
-      "Верни СТРОГО валидный JSON-объект вида: {\"books\":[{\"title\":\"Точное название книги\",\"author\":\"Имя и фамилия автора\",\"pages\":320}]}. " +
-      "Если автор на обложке не виден, вспомни реального автора этой книги. Пиши названия на русском, если книга русскоязычная. Если число страниц неизвестно, ставь null.";
-
-    const models = [...new Set(["google/gemini-3.5-flash", preferredModel, "google/gemini-3.8-flash", "google/gemini-2.5-flash-lite"])];
-    let lastErr = "Не удалось связаться с OpenRouter";
-
-    for (const model of models) {
-      try {
-        const payload = {
-          model,
-          messages: [
-            {
-              role: "user",
-              content: [
-                { type: "text", text: prompt },
-                { type: "image_url", image_url: { url: imageDataUrl } },
-              ],
-            },
-          ],
-          response_format: { type: "json_object" },
-        };
-        const r = await postJsonSafariSafe(
-          "https://openrouter.ai/api/v1/chat/completions",
-          {
-            Authorization: `Bearer ${clientKey}`,
-            "Content-Type": "application/json",
-          },
-          payload
-        );
-        if (!r.ok) {
-          if (r.status === 401 || r.status === 403) throw new Error("BAD_KEY");
-          lastErr = `Ошибка сервера ИИ (${r.status})`;
-          continue;
-        }
-        const j = JSON.parse(r.text);
-        const raw = (j.choices?.[0]?.message?.content || "{}").replace(/^```json\s*|```\s*$/g, "").trim();
-        const parsed = JSON.parse(raw);
-        const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed.books) ? parsed.books : [parsed];
-        return list.filter((b) => b && b.title);
-      } catch (e) {
-        if (e.message === "BAD_KEY") throw e;
-        if (e.message === "NETWORK_BLOCKED") {
-          lastErr = "Соединение с openrouter.ai прервано сетью оператора — попробуйте включить VPN на iPhone или повторите попытку";
-        } else {
-          lastErr = e.message;
-        }
-      }
-    }
-    throw new Error(lastErr);
+    const r = await fetch("/api/recognize", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: imageDataUrl, model: getAiModel() }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `Ошибка сервера (${r.status})`);
+    return Array.isArray(j.books) ? j.books : [];
   }
 
   function settingsModal(onDone) {
-    const unlocked = Boolean(getAiKey());
     const curModel = getAiModel();
     const m = modal(`
-      <h2>Настройки и облачный ИИ</h2>
-      <p class="hint">${unlocked ? "✅ ИИ-сканер разблокирован и готов к работе в облаке." : "🔒 Введите пин-код один раз, чтобы разблокировать облачный ключ Gemini на этом устройстве."}</p>
-      <div class="field">
-        <label for="s-pin">${unlocked ? "Пин-код (уже активирован на этом устройстве)" : "Пин-код для разблокировки ИИ"}</label>
-        <input class="input" type="password" inputmode="numeric" id="s-pin" placeholder="${unlocked ? "Активировано ••••••" : "Введите 6 цифр пин-кода"}" autocomplete="off">
-      </div>
+      <h2>Настройки</h2>
+      <p class="hint">ИИ-сканер работает напрямую через ваш сервер в Нидерландах (без VPN и без ввода пин-кодов или ключей на телефоне).</p>
       <div class="field">
         <label for="s-model">Модель Gemini для распознавания фото</label>
         <select class="input" id="s-model">
           ${[
-            ["google/gemini-3.8-flash", "Gemini 3.8 Flash (быстрая и точная)"],
-            ["google/gemini-3.5-flash", "Gemini 3.5 Flash"],
-            ["google/gemini-2.5-flash-lite", "Gemini 2.5 Flash Lite (экономная)"],
+            ["google/gemini-3.5-flash", "Gemini 3.5 Flash (рекомендуется)"],
+            ["google/gemini-3.8-flash", "Gemini 3.8 Flash"],
+            ["google/gemini-2.5-flash-lite", "Gemini 2.5 Flash Lite (мгновенная)"],
           ].map(([id, lbl]) => `<option value="${id}" ${curModel === id ? "selected" : ""}>${lbl}</option>`).join("")}
         </select>
       </div>
-      <details style="margin:10px 0 14px;color:var(--muted);font-size:13px">
-        <summary style="cursor:pointer">Заменить на другой ключ OpenRouter вручную</summary>
-        <div class="field" style="margin-top:8px">
-          <input class="input" type="password" id="s-key" placeholder="Новый ключ (необязательно)" autocomplete="off">
-        </div>
-      </details>
       <div class="row" style="margin:14px 0 8px">
         <button type="button" class="btn ghost sm" data-s-act="export">Сохранить копию (.json)</button>
         <button type="button" class="btn ghost sm" data-s-act="import">Загрузить копию</button>
@@ -1094,22 +998,10 @@
         if (a === "reset") act("reset-seed");
       };
     });
-    $("#s-save", m).onclick = async () => {
-      const pinVal = $("#s-pin", m).value.trim();
-      const manualKey = $("#s-key", m).value.trim();
-      if (manualKey) {
-        localStorage.setItem(AI_KEY_STORE, manualKey);
-      } else if (pinVal) {
-        try {
-          await unlockVaultWithPin(pinVal);
-        } catch {
-          toast("Неверный пин-код");
-          return $("#s-pin", m).focus();
-        }
-      }
+    $("#s-save", m).onclick = () => {
       localStorage.setItem(AI_MODEL_STORE, $("#s-model", m).value);
       closeModal();
-      toast(getAiKey() ? "ИИ-сканер активирован" : "Настройки сохранены");
+      toast("Настройки сохранены");
       if (typeof onDone === "function") onDone();
     };
   }
@@ -1121,7 +1013,7 @@
         <h2 style="margin:0">Добавить по фото</h2>
         <button type="button" class="btn ghost sm" id="sc-manual">Вручную</button>
       </div>
-      <p class="hint">Сфотографируйте обложку, целую стопку книг, корешки на полке или бумажный список — Gemini распознает названия и авторов.</p>
+      <p class="hint">Сфотографируйте обложку, целую стопку книг, корешки на полке или бумажный список — сервер в Нидерландах распознает книги через Gemini.</p>
       <div class="row">
         <div class="field"><label for="sc-year">Год полки</label><input class="input" type="number" id="sc-year" value="${defYear}"></div>
         <div class="field"><label for="sc-status">Статус</label><select class="input" id="sc-status">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${k === "planned" ? "selected" : ""}>${l}</option>`).join("")}</select></div>
@@ -1140,7 +1032,6 @@
       </div>
       <div id="sc-stage"></div>
       <div class="modal-foot">
-        <button type="button" class="btn ghost sm" id="sc-key-btn" style="margin-right:auto">${getAiKey() ? "ИИ активен ✓" : "Пин-код ИИ"}</button>
         <button type="button" class="btn ghost" data-close>Закрыть</button>
         <button type="button" class="btn primary" id="sc-add" hidden>Добавить в картотеку</button>
       </div>`);
@@ -1150,7 +1041,6 @@
 
     $("[data-close]", m).onclick = closeModal;
     $("#sc-manual", m).onclick = () => { const yr = Number($("#sc-year", m).value) || defYear; closeModal(); bookForm(null, { year: yr }); };
-    $("#sc-key-btn", m).onclick = () => { closeModal(); settingsModal(() => photoScanModal(defYear)); };
 
     const handleFile = async (file) => {
       if (!file) return;
@@ -1158,14 +1048,13 @@
       const addBtn = $("#sc-add", m);
       addBtn.hidden = true;
       try {
-        snappedPhoto = await compressImageFile(file, 1280, 0.84);
+        snappedPhoto = await compressImageFile(file, 960, 0.78);
         stage.innerHTML = `<div class="scan-preview"><img src="${snappedPhoto}" alt="Фото книги"><div class="scan-laser"></div></div><p class="empty-note" style="text-align:center">Gemini рассматривает фото и ищет обложки…</p>`;
         const items = await callGeminiVision(snappedPhoto);
         if (!items.length) {
           stage.innerHTML = `<div class="scan-preview"><img src="${snappedPhoto}" alt=""></div><p class="empty-note">На фото не удалось разглядеть книги. Попробуйте снять крупнее или заполните вручную.</p>`;
           return;
         }
-        // Параллельно подтягиваем красивые каталожные обложки для каждой найденной книги
         recognized = await Promise.all(
           items.map(async (it) => {
             const found = await searchCovers(it.title, it.author || "");
@@ -1174,41 +1063,13 @@
               title: it.title || "",
               author: it.author || "Автор неизвестен",
               pages: Number(it.pages) || null,
-              // если одна книга и в каталоге нет обложки — можно использовать само снятое фото
               cover: found[0] || (items.length === 1 ? snappedPhoto : ""),
             };
           })
         );
         renderRecognized();
       } catch (err) {
-        if (err.message === "NEED_PIN" || err.message === "BAD_KEY") {
-          stage.innerHTML = `
-            <div class="panel" style="padding:16px;margin-bottom:12px">
-              <p class="empty-note" style="color:var(--paper);margin-bottom:10px">${err.message === "BAD_KEY" ? "Ключ требует повторной разблокировки. Введите пин-код:" : "🔒 Введите ваш пин-код один раз — ключ Gemini расшифруется на iPhone и запомнится навсегда:"}</p>
-              <div class="row">
-                <input class="input" type="password" inputmode="numeric" id="sc-inline-pin" placeholder="6 цифр пин-кода" style="flex:1">
-                <button type="button" class="btn primary sm" id="sc-save-retry">Разблокировать</button>
-              </div>
-            </div>`;
-          const unlockNow = async () => {
-            const p = $("#sc-inline-pin", stage).value.trim();
-            if (!p) return $("#sc-inline-pin", stage).focus();
-            try {
-              await unlockVaultWithPin(p);
-              $("#sc-key-btn", m).textContent = "ИИ активен ✓";
-              toast("ИИ разблокирован!");
-              handleFile(file);
-            } catch {
-              toast("Неверный пин-код");
-              $("#sc-inline-pin", stage).select();
-            }
-          };
-          $("#sc-save-retry", stage).onclick = unlockNow;
-          $("#sc-inline-pin", stage).onkeydown = (ev) => ev.key === "Enter" && unlockNow();
-          setTimeout(() => $("#sc-inline-pin", stage)?.focus(), 40);
-        } else {
-          stage.innerHTML = `<p class="empty-note">Не удалось распознать фото (${esc(err.message)}). Попробуйте ещё раз или добавьте книгу вручную.</p>`;
-        }
+        stage.innerHTML = `<p class="empty-note">Не удалось распознать фото (${esc(err.message)}). Попробуйте ещё раз или добавьте книгу вручную.</p>`;
       }
     };
 
