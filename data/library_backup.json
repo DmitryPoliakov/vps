@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796468313971,
+  "updatedAt": 1796472818712,
   "books": [
     {
       "id": "b2026-1",
@@ -539,30 +539,9 @@
       "author": "Из книги Татьяны Мужицкой"
     },
     {
-      "id": "b2026-p7",
-      "year": 2026,
-      "order": 28,
-      "status": "planned",
-      "progress": 0,
-      "rating": 0,
-      "format": "paper",
-      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/43195024.jpg",
-      "coverTried": true,
-      "pages": 320,
-      "notes": "",
-      "quotes": [],
-      "tags": [
-        "уютная",
-        "классика",
-        "для души"
-      ],
-      "title": "Вино из одуванчиков",
-      "author": "Рэй Брэдбери"
-    },
-    {
       "id": "b2026-p8",
       "year": 2026,
-      "order": 29,
+      "order": 28,
       "status": "planned",
       "progress": 0,
       "rating": 0,
@@ -882,7 +861,7 @@
     {
       "id": "bmxaaulbo7elq",
       "year": 2026,
-      "order": 30,
+      "order": 29,
       "title": "Служба доставки книг",
       "author": "Карстен Себастиан Хенн",
       "status": "planned",
