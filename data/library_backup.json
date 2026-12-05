@@ -1,0 +1,887 @@
+{
+  "updatedAt": 1796455978139,
+  "books": [
+    {
+      "id": "b2026-1",
+      "year": 2026,
+      "order": 1,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/63995641.jpg",
+      "coverTried": true,
+      "pages": 304,
+      "notes": "Дочитала вторую половину книги.",
+      "quotes": [],
+      "tags": [
+        "мотивирует",
+        "для души"
+      ],
+      "title": "Роман с самим собой (дочитала 1/2)",
+      "author": "Татьяна Мужицкая"
+    },
+    {
+      "id": "b2026-2",
+      "year": 2026,
+      "order": 2,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/63948696.jpg",
+      "coverTried": true,
+      "pages": 320,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "для души",
+        "мотивирует"
+      ],
+      "title": "Нестандартная психология",
+      "author": "Анна Кирьянова"
+    },
+    {
+      "id": "b2026-3",
+      "year": 2026,
+      "order": 3,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/7644476.jpg",
+      "coverTried": true,
+      "pages": 208,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "детская",
+        "до слёз"
+      ],
+      "title": "Вафельное сердце",
+      "author": "Мария Парр"
+    },
+    {
+      "id": "b2026-4",
+      "year": 2026,
+      "order": 4,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/8333022.jpg",
+      "coverTried": true,
+      "pages": 256,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "мотивирует",
+        "философская"
+      ],
+      "title": "Монах, который продал свой «Феррари»",
+      "author": "Робин Шарма"
+    },
+    {
+      "id": "b2026-5",
+      "year": 2026,
+      "order": 5,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/69255826.jpg",
+      "coverTried": true,
+      "pages": 288,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "философская"
+      ],
+      "title": "Недетские сказки",
+      "author": "Ульяна Нижинская"
+    },
+    {
+      "id": "b2026-6",
+      "year": 2026,
+      "order": 6,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/23304034.jpg",
+      "coverTried": true,
+      "pages": 480,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "философская",
+        "до слёз"
+      ],
+      "title": "История одиночества",
+      "author": "Джон Бойн"
+    },
+    {
+      "id": "b2026-7",
+      "year": 2026,
+      "order": 7,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/38682472.jpg",
+      "coverTried": true,
+      "pages": 416,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "мотивирует",
+        "для души"
+      ],
+      "title": "Бог всегда путешествует инкогнито",
+      "author": "Лоран Гунель"
+    },
+    {
+      "id": "b2026-8",
+      "year": 2026,
+      "order": 8,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/28985271.jpg",
+      "coverTried": true,
+      "pages": 160,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "философская",
+        "мотивирует"
+      ],
+      "title": "Кафе на краю земли",
+      "author": "Джон Стрелеки"
+    },
+    {
+      "id": "b2026-9",
+      "year": 2026,
+      "order": 9,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/53381343.jpg",
+      "coverTried": true,
+      "pages": 384,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "смешная",
+        "философская",
+        "для души"
+      ],
+      "title": "Трудно быть человеком",
+      "author": "Мэтт Хейг"
+    },
+    {
+      "id": "b2026-10",
+      "year": 2026,
+      "order": 10,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/68539493.jpg",
+      "coverTried": true,
+      "pages": 352,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "для души",
+        "до слёз"
+      ],
+      "title": "Любимчик Эпохи",
+      "author": "Катя Качур"
+    },
+    {
+      "id": "b2026-11",
+      "year": 2026,
+      "order": 11,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/42674416.jpg",
+      "coverTried": true,
+      "pages": 240,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "мотивирует"
+      ],
+      "title": "Долги тают на глазах",
+      "author": "Саидмурод Давлатов"
+    },
+    {
+      "id": "b2026-12",
+      "year": 2026,
+      "order": 12,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/39952072.jpg",
+      "coverTried": true,
+      "pages": 416,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "философская",
+        "для души"
+      ],
+      "title": "Как остановить время",
+      "author": "Мэтт Хейг"
+    },
+    {
+      "id": "b2026-13",
+      "year": 2026,
+      "order": 13,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/8076553.jpg",
+      "coverTried": true,
+      "pages": 144,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "до слёз",
+        "философская"
+      ],
+      "title": "Оскар и Розовая Дама",
+      "author": "Эрик-Эмманюэль Шмитт"
+    },
+    {
+      "id": "b2026-14",
+      "year": 2026,
+      "order": 14,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/72764509.jpg",
+      "coverTried": true,
+      "pages": 320,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "смешная",
+        "мотивирует"
+      ],
+      "title": "Однажды я встретил слона",
+      "author": "Кейя Мидзуно"
+    },
+    {
+      "id": "b2026-15",
+      "year": 2026,
+      "order": 15,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/71645839.jpg",
+      "coverTried": true,
+      "pages": 288,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "для души"
+      ],
+      "title": "Кафе на острове Сен-Луи",
+      "author": "Сабрина Филипп"
+    },
+    {
+      "id": "b2026-16",
+      "year": 2026,
+      "order": 16,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/70358776.jpg",
+      "coverTried": true,
+      "pages": 480,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "философская"
+      ],
+      "title": "Масло",
+      "author": "Асако Юдзуки"
+    },
+    {
+      "id": "b2026-17",
+      "year": 2026,
+      "order": 17,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/70929688.jpg",
+      "coverTried": true,
+      "pages": 352,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "до слёз",
+        "философская",
+        "классика"
+      ],
+      "title": "Не отпускай меня",
+      "author": "Кадзуо Исигуро"
+    },
+    {
+      "id": "b2026-18",
+      "year": 2026,
+      "order": 18,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/70649794.jpg",
+      "coverTried": true,
+      "pages": 256,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "для души"
+      ],
+      "title": "Как подружиться с ангелами",
+      "author": "Михаил Агеев"
+    },
+    {
+      "id": "b2026-19",
+      "year": 2026,
+      "order": 19,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/8332216.jpg",
+      "coverTried": true,
+      "pages": 256,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "мотивирует"
+      ],
+      "title": "Хорошие девочки отправляются на небеса, а плохие — куда захотят",
+      "author": "Уте Эрхардт"
+    },
+    {
+      "id": "b2026-20",
+      "year": 2026,
+      "order": 20,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/145068.jpg",
+      "coverTried": true,
+      "pages": 320,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "детская",
+        "философская",
+        "уютная"
+      ],
+      "title": "Момо",
+      "author": "Михаэль Энде"
+    },
+    {
+      "id": "b2026-21",
+      "year": 2026,
+      "order": 21,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/69269662.jpg",
+      "coverTried": true,
+      "pages": 320,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "для души"
+      ],
+      "title": "Вы найдёте это в библиотеке",
+      "author": "Митико Аояма"
+    },
+    {
+      "id": "b2026-p1",
+      "year": 2026,
+      "order": 22,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/29189459.jpg",
+      "coverTried": true,
+      "pages": 256,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "философская"
+      ],
+      "title": "Как-то лошадь входит в бар",
+      "author": "Давид Гроссман"
+    },
+    {
+      "id": "b2026-p2",
+      "year": 2026,
+      "order": 23,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/9308621.jpg",
+      "coverTried": true,
+      "pages": 560,
+      "notes": "Перечитать любимого Маркуса Зусака.",
+      "quotes": [],
+      "tags": [
+        "перечитать",
+        "до слёз"
+      ],
+      "title": "Книжный вор (перечитать)",
+      "author": "Маркус Зусак"
+    },
+    {
+      "id": "b2026-p3",
+      "year": 2026,
+      "order": 24,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/38611221.jpg",
+      "coverTried": true,
+      "pages": 192,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "для души"
+      ],
+      "title": "Дом на Манго-стрит",
+      "author": "Сандра Сиснерос"
+    },
+    {
+      "id": "b2026-p4",
+      "year": 2026,
+      "order": 25,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/74478416.jpg",
+      "coverTried": true,
+      "pages": 1088,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "классика"
+      ],
+      "title": "Унесённые ветром",
+      "author": "Маргарет Митчелл"
+    },
+    {
+      "id": "b2026-p5",
+      "year": 2026,
+      "order": 26,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "",
+      "coverTried": true,
+      "pages": null,
+      "notes": "Найти точное название книги про маму, упомянутой в Пашиной книге.",
+      "quotes": [],
+      "tags": [
+        "для души"
+      ],
+      "title": "Книга про маму (из Пашиной книги)",
+      "author": "Из рекомендаций в книге"
+    },
+    {
+      "id": "b2026-p6",
+      "year": 2026,
+      "order": 27,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "",
+      "coverTried": true,
+      "pages": null,
+      "notes": "Книга, которую рекомендовала Татьяна Мужицкая в «Брать, давать и наслаждаться».",
+      "quotes": [],
+      "tags": [
+        "мотивирует"
+      ],
+      "title": "Книга из «БДН»",
+      "author": "Из книги Татьяны Мужицкой"
+    },
+    {
+      "id": "b2026-p7",
+      "year": 2026,
+      "order": 28,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/43195024.jpg",
+      "coverTried": true,
+      "pages": 320,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "классика",
+        "для души"
+      ],
+      "title": "Вино из одуванчиков",
+      "author": "Рэй Брэдбери"
+    },
+    {
+      "id": "b2026-p8",
+      "year": 2026,
+      "order": 29,
+      "status": "planned",
+      "progress": 0,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/11132511.jpg",
+      "coverTried": true,
+      "pages": 288,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "до слёз",
+        "классика"
+      ],
+      "title": "Мальчик в полосатой пижаме",
+      "author": "Джон Бойн"
+    },
+    {
+      "id": "b2025-1",
+      "year": 2025,
+      "order": 1,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/27351958.jpg",
+      "coverTried": true,
+      "pages": 480,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "до слёз",
+        "для души"
+      ],
+      "title": "Бабушка велела кланяться и передать, что просит прощения",
+      "author": "Фредрик Бакман"
+    },
+    {
+      "id": "b2025-2",
+      "year": 2025,
+      "order": 2,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/67834617.jpg",
+      "coverTried": true,
+      "pages": 416,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "классика"
+      ],
+      "title": "Маленькая хозяйка большого дома",
+      "author": "Джек Лондон"
+    },
+    {
+      "id": "b2025-3",
+      "year": 2025,
+      "order": 3,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/23592790.jpg",
+      "coverTried": true,
+      "pages": 384,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "для души"
+      ],
+      "title": "Хюгге, или Уютное счастье по-датски",
+      "author": "Хелен Рассел"
+    },
+    {
+      "id": "b2025-4",
+      "year": 2025,
+      "order": 4,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/66159282.jpg",
+      "coverTried": true,
+      "pages": 288,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "мотивирует"
+      ],
+      "title": "БДН (Брать, давать и наслаждаться)",
+      "author": "Татьяна Мужицкая"
+    },
+    {
+      "id": "b2025-5",
+      "year": 2025,
+      "order": 5,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/66856178.jpg",
+      "coverTried": true,
+      "pages": 384,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "для души"
+      ],
+      "title": "Как пингвины спасли Веронику",
+      "author": "Хейзел Прайор"
+    },
+    {
+      "id": "b2025-6",
+      "year": 2025,
+      "order": 6,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://covers.openlibrary.org/b/id/7347914-L.jpg",
+      "coverTried": true,
+      "pages": 480,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "уютная",
+        "детская"
+      ],
+      "title": "Дом из зелёного стекла",
+      "author": "Кейт Милфорд"
+    },
+    {
+      "id": "b2025-7",
+      "year": 2025,
+      "order": 7,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/34115682.jpg",
+      "coverTried": true,
+      "pages": 416,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "смешная",
+        "для души"
+      ],
+      "title": "Здесь была Бритт-Мари",
+      "author": "Фредрик Бакман"
+    },
+    {
+      "id": "b2025-8",
+      "year": 2025,
+      "order": 8,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/20690188.jpg",
+      "coverTried": true,
+      "pages": 384,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "до слёз",
+        "уютная",
+        "перечитать"
+      ],
+      "title": "Вторая жизнь Уве",
+      "author": "Фредрик Бакман"
+    },
+    {
+      "id": "b2025-9",
+      "year": 2025,
+      "order": 9,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/70929682.jpg",
+      "coverTried": true,
+      "pages": 272,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "классика",
+        "философская"
+      ],
+      "title": "Над пропастью во ржи",
+      "author": "Джером Д. Сэлинджер"
+    },
+    {
+      "id": "b2025-10",
+      "year": 2025,
+      "order": 10,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/66549156.jpg",
+      "coverTried": true,
+      "pages": 224,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "детская",
+        "для души"
+      ],
+      "title": "Альдабра. Черепаха, которая любила Шекспира",
+      "author": "Сильвана Гандольфи"
+    },
+    {
+      "id": "b2025-11",
+      "year": 2025,
+      "order": 11,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/70594267.jpg",
+      "coverTried": true,
+      "pages": 352,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "смешная",
+        "уютная"
+      ],
+      "title": "Не суди по оперению",
+      "author": "Зои Брисби"
+    },
+    {
+      "id": "b2025-12",
+      "year": 2025,
+      "order": 12,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/63841423.jpg",
+      "coverTried": true,
+      "pages": 288,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "мотивирует",
+        "философская"
+      ],
+      "title": "Счастливый карман, полный денег",
+      "author": "Дэвид Камерон Джиканди"
+    },
+    {
+      "id": "b2025-13",
+      "year": 2025,
+      "order": 13,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/71391988.jpg",
+      "coverTried": true,
+      "pages": 192,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "смешная",
+        "детская"
+      ],
+      "title": "Великий могучий русский язык",
+      "author": "Андрей Усачёв"
+    },
+    {
+      "id": "b2025-14",
+      "year": 2025,
+      "order": 14,
+      "status": "read",
+      "progress": 100,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://covers.openlibrary.org/b/id/10087939-L.jpg",
+      "coverTried": true,
+      "pages": 416,
+      "notes": "",
+      "quotes": [],
+      "tags": [
+        "смешная",
+        "до слёз"
+      ],
+      "title": "Тревожные люди",
+      "author": "Фредрик Бакман"
+    },
+    {
+      "id": "b2025-15",
+      "year": 2025,
+      "order": 15,
+      "status": "read",
+      "progress": 50,
+      "rating": 0,
+      "format": "paper",
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/63995641.jpg",
+      "coverTried": true,
+      "pages": 304,
+      "notes": "Первая половина книги прочитана в 2025 году, дочитана в начале 2026-го.",
+      "quotes": [],
+      "tags": [
+        "мотивирует",
+        "для души"
+      ],
+      "title": "Роман с самим собой (1/2)",
+      "author": "Татьяна Мужицкая"
+    }
+  ],
+  "goals": {
+    "2025": 15,
+    "2026": 29
+  },
+  "readingMinutes": 0
+}
