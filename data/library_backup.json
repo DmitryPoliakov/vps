@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353441671,
+  "updatedAt": 1797353445891,
   "books": [
     {
       "id": "b2026-1",
@@ -422,29 +422,9 @@
       "author": "Митико Аояма"
     },
     {
-      "id": "b2026-p3",
-      "year": 2026,
-      "order": 22,
-      "status": "planned",
-      "progress": 0,
-      "rating": 0,
-      "format": "paper",
-      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/38611221.jpg",
-      "coverTried": true,
-      "pages": 192,
-      "notes": "",
-      "quotes": [],
-      "tags": [
-        "уютная",
-        "для души"
-      ],
-      "title": "Дом на Манго-стрит",
-      "author": "Сандра Сиснерос"
-    },
-    {
       "id": "b2026-p4",
       "year": 2026,
-      "order": 23,
+      "order": 22,
       "status": "planned",
       "progress": 0,
       "rating": 0,
@@ -463,7 +443,7 @@
     {
       "id": "b2026-p5",
       "year": 2026,
-      "order": 24,
+      "order": 23,
       "status": "reading",
       "progress": 0,
       "rating": 0,
@@ -483,7 +463,7 @@
     {
       "id": "b2026-p6",
       "year": 2026,
-      "order": 25,
+      "order": 24,
       "status": "planned",
       "progress": 0,
       "rating": 0,
@@ -802,7 +782,7 @@
     {
       "id": "bmxaaulbo7elq",
       "year": 2026,
-      "order": 26,
+      "order": 25,
       "title": "Служба доставки книг",
       "author": "Карстен Себастиан Хенн",
       "status": "planned",
