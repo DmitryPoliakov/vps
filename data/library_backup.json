@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353406565,
+  "updatedAt": 1797353410785,
   "books": [
     {
       "id": "b2026-1",
@@ -854,26 +854,6 @@
       "notes": "",
       "quotes": [],
       "tags": []
-    },
-    {
-      "id": "b2026-p8",
-      "year": 2026,
-      "order": 28,
-      "status": "planned",
-      "progress": 0,
-      "rating": 0,
-      "format": "paper",
-      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/11132511.jpg",
-      "coverTried": true,
-      "pages": 288,
-      "notes": "",
-      "quotes": [],
-      "tags": [
-        "до слёз",
-        "классика"
-      ],
-      "title": "Мальчик в полосатой пижаме",
-      "author": "Джон Бойн"
     }
   ],
   "goals": {
