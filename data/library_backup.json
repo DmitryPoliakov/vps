@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353457089,
+  "updatedAt": 1797353463929,
   "books": [
     {
       "id": "b2026-1",
@@ -422,25 +422,6 @@
       "author": "Митико Аояма"
     },
     {
-      "id": "b2026-p6",
-      "year": 2026,
-      "order": 22,
-      "status": "planned",
-      "progress": 0,
-      "rating": 0,
-      "format": "paper",
-      "cover": "",
-      "coverTried": true,
-      "pages": null,
-      "notes": "Книга, которую рекомендовала Татьяна Мужицкая в «Брать, давать и наслаждаться».",
-      "quotes": [],
-      "tags": [
-        "мотивирует"
-      ],
-      "title": "Книга из «БДН»",
-      "author": "Из книги Татьяны Мужицкой"
-    },
-    {
       "id": "b2025-1",
       "year": 2025,
       "order": 1,
@@ -743,7 +724,7 @@
     {
       "id": "bmxaaulbo7elq",
       "year": 2026,
-      "order": 23,
+      "order": 22,
       "title": "Служба доставки книг",
       "author": "Карстен Себастиан Хенн",
       "status": "planned",
