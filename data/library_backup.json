@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353451798,
+  "updatedAt": 1797353457089,
   "books": [
     {
       "id": "b2026-1",
@@ -422,29 +422,9 @@
       "author": "Митико Аояма"
     },
     {
-      "id": "b2026-p5",
-      "year": 2026,
-      "order": 22,
-      "status": "reading",
-      "progress": 0,
-      "rating": 0,
-      "format": "paper",
-      "cover": "",
-      "coverTried": true,
-      "pages": null,
-      "notes": "Найти точное название книги про маму, упомянутой в Пашиной книге.",
-      "quotes": [],
-      "tags": [
-        "для души"
-      ],
-      "title": "Книга про маму (из Пашиной книги)",
-      "author": "Из рекомендаций в книге",
-      "startedAt": "2026-12-05"
-    },
-    {
       "id": "b2026-p6",
       "year": 2026,
-      "order": 23,
+      "order": 22,
       "status": "planned",
       "progress": 0,
       "rating": 0,
@@ -763,7 +743,7 @@
     {
       "id": "bmxaaulbo7elq",
       "year": 2026,
-      "order": 24,
+      "order": 23,
       "title": "Служба доставки книг",
       "author": "Карстен Себастиан Хенн",
       "status": "planned",
