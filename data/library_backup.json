@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353528689,
+  "updatedAt": 1797353540724,
   "books": [
     {
       "id": "b2026-1",
@@ -727,8 +727,8 @@
       "order": 22,
       "title": "Служба доставки книг",
       "author": "Карстен Себастиан Хенн",
-      "status": "planned",
-      "progress": 0,
+      "status": "read",
+      "progress": 100,
       "rating": 0,
       "format": "paper",
       "cover": "https://cv2.litres.ru/pub/c/cover_max1500/67932126.jpg",
@@ -736,7 +736,8 @@
       "pages": 240,
       "notes": "",
       "quotes": [],
-      "tags": []
+      "tags": [],
+      "finishedAt": "2026-12-15"
     },
     {
       "id": "bmxoxvtbj3ww5",
