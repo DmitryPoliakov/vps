@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797353463929,
+  "updatedAt": 1797353528689,
   "books": [
     {
       "id": "b2026-1",
@@ -737,6 +737,22 @@
       "notes": "",
       "quotes": [],
       "tags": []
+    },
+    {
+      "id": "bmxoxvtbj3ww5",
+      "order": 23,
+      "rating": 0,
+      "notes": "",
+      "quotes": [],
+      "tags": [],
+      "progress": 0,
+      "coverTried": true,
+      "title": "Теория невероятности",
+      "author": "Татьяна Мужицкая",
+      "year": 2026,
+      "status": "reading",
+      "pages": null,
+      "cover": "https://cv2.litres.ru/pub/c/cover_max1500/41893430.jpg"
     }
   ],
   "goals": {
